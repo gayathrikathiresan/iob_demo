@@ -128,7 +128,7 @@ G, model = load_data()
 transactions_df = load_transactions()
 accounts_df = get_all_accounts()
 
-st.title("🏦 Mule Account Detection System - IOB Bank Hackathon")
+st.title(" Mule Account Detection System - IOB Bank")
 st.markdown("---")
 
 col1, col2 = st.columns([1, 3])
@@ -161,24 +161,24 @@ if account_id and account_id in G:
         st.write(f"**Account Type:** {node['account_type']}")
         st.write(f"**Branch Code:** {node['branch_code']}")
         
-        st.subheader("📊 Network Metrics")
+        st.subheader("Network Metrics")
         st.metric("Incoming Transactions", detection['features']['in_degree'])
         st.metric("Outgoing Transactions", detection['features']['out_degree'])
         
-        st.subheader("🎯 Detection Result")
+        st.subheader("Detection Result")
         
         # Risk indicator
         if detection['combined_score'] > 0.6:
-            st.error(f"🚨 HIGH RISK - MULE ACCOUNT DETECTED")
+            st.error(f"HIGH RISK - MULE ACCOUNT DETECTED")
             st.metric("Risk Score", f"{detection['combined_score']:.2%}", delta="CRITICAL")
         elif detection['combined_score'] > 0.4:
-            st.warning(f"⚠️ MEDIUM RISK - SUSPICIOUS ACTIVITY")
+            st.warning(f"MEDIUM RISK - SUSPICIOUS ACTIVITY")
             st.metric("Risk Score", f"{detection['combined_score']:.2%}", delta="WARNING")
         else:
-            st.success(f"✅ LOW RISK - LEGITIMATE ACCOUNT")
+            st.success(f"LOW RISK - LEGITIMATE ACCOUNT")
             st.metric("Confidence", f"{(1 - detection['combined_score']):.2%}")
         
-        st.subheader("📈 Analysis Breakdown")
+        st.subheader("Analysis Breakdown")
         col_a, col_b = st.columns(2)
         with col_a:
             st.write("**ML Model Confidence:**")
@@ -188,11 +188,11 @@ if account_id and account_id in G:
             st.write(f"Risk Level: {detection['risk_score']}/8")
         
         if detection['reasons']:
-            st.subheader("🔍 Risk Indicators")
+            st.subheader("Risk Indicators")
             for reason in detection['reasons']:
                 st.write(f"• {reason}")
         
-        st.subheader("🏷️ Ground Truth")
+        st.subheader("Ground Truth")
         is_mule = node['is_mule']
         if is_mule:
             st.warning(f"Labeled as: MULE (from patterns)")
@@ -201,7 +201,7 @@ if account_id and account_id in G:
 
 with col2:
     if account_id and account_id in G:
-        st.subheader("📈 Transaction Network Graph")
+        st.subheader("Transaction Network Graph")
         
         # Get neighbors
         successors = list(G.successors(account_id))[:20]
