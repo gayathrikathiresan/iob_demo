@@ -134,7 +134,7 @@ st.markdown("---")
 col1, col2 = st.columns([1, 3])
 
 with col1:
-    st.subheader("Account Search")
+    st.markdown("### <span style='color: blue;'>Account Search</span>", unsafe_allow_html=True)
     
     search_type = st.radio("Search by:", ["Account ID", "Account Holder Name"])
     
@@ -155,17 +155,17 @@ if account_id and account_id in G:
     detection = hybrid_detection(account_id, G, transactions_df, model)
     
     with col1:
-        st.subheader("📋 Account Details")
+        st.markdown("### <span style='color: blue;'>Account Details</span>", unsafe_allow_html=True)
         st.info(f"**Account ID:** {account_id}")
-        st.write(f"**Account Holder:** {node['account_holder_name']}")
-        st.write(f"**Account Type:** {node['account_type']}")
-        st.write(f"**Branch Code:** {node['branch_code']}")
+        st.write(f"**<span style='color: green;'>Account Holder</span>**: {node['account_holder_name']}", unsafe_allow_html=True)
+        st.write(f"**<span style='color: green;'>Account Type</span>**: {node['account_type']}")
+        st.write(f"**<span style='color: green;'>Branch Code</span>**: {node['branch_code']}")
         
         st.subheader("Network Metrics")
-        st.metric("Incoming Transactions", detection['features']['in_degree'])
-        st.metric("Outgoing Transactions", detection['features']['out_degree'])
+        st.markdown(f"**<span style='color: green;'>Incoming Transactions</span>**: {detection['features']['in_degree']}", unsafe_allow_html=True)
+        st.markdown(f"**<span style='color: green;'>Outgoing Transactions</span>**: {detection['features']['out_degree']}", unsafe_allow_html=True)
         
-        st.subheader("Detection Result")
+        st.markdown("### <span style='color: blue;'>Detection Result</span>", unsafe_allow_html=True)
         
         # Risk indicator
         if detection['combined_score'] > 0.6:
@@ -176,23 +176,23 @@ if account_id and account_id in G:
             st.metric("Risk Score", f"{detection['combined_score']:.2%}", delta="WARNING")
         else:
             st.success(f"LOW RISK - LEGITIMATE ACCOUNT")
-            st.metric("Confidence", f"{(1 - detection['combined_score']):.2%}")
+            st.markdown(f"**<span style='color: blue;'>Confidence</span>**: {(1 - detection['combined_score']):.2%}", unsafe_allow_html=True)
         
-        st.subheader("Analysis Breakdown")
+        st.markdown("### <span style='color: blue;'>Analysis Breakdown</span>", unsafe_allow_html=True)
         col_a, col_b = st.columns(2)
         with col_a:
             st.write("**ML Model Confidence:**")
-            st.write(f"Mule Probability: {detection['ml_prob']:.2%}")
+            st.write(f"<span style='color: green;'>Mule Probability</span>: {detection['ml_prob']:.2%}", unsafe_allow_html=True)
         with col_b:
             st.write("**Rule-Based Score:**")
-            st.write(f"Risk Level: {detection['risk_score']}/8")
+            st.write(f"<span style='color: green;'>Risk Level</span>: {detection['risk_score']}/8", unsafe_allow_html=True)
         
         if detection['reasons']:
             st.subheader("Risk Indicators")
             for reason in detection['reasons']:
                 st.write(f"• {reason}")
         
-        st.subheader("Ground Truth")
+        st.markdown("### <span style='color: blue;'>Ground Truth</span>", unsafe_allow_html=True)
         is_mule = node['is_mule']
         if is_mule:
             st.warning(f"Labeled as: MULE (from patterns)")
@@ -201,7 +201,7 @@ if account_id and account_id in G:
 
 with col2:
     if account_id and account_id in G:
-        st.subheader("Transaction Network Graph")
+        st.markdown("### <span style='color: blue;'>Transaction Network Graph</span>", unsafe_allow_html=True)
         
         # Get neighbors
         successors = list(G.successors(account_id))[:20]
