@@ -157,9 +157,9 @@ if account_id and account_id in G:
     with col1:
         st.markdown("### <span style='color: blue;'>Account Details</span>", unsafe_allow_html=True)
         st.info(f"**Account ID:** {account_id}")
-        st.write(f"**<span style='color: green;'>Account Holder</span>**: {node['account_holder_name']}", unsafe_allow_html=True)
-        st.write(f"**<span style='color: green;'>Account Type</span>**: {node['account_type']}")
-        st.write(f"**<span style='color: green;'>Branch Code</span>**: {node['branch_code']}")
+        st.markdown(f"**<span style='color: green;'>Account Holder</span>**: {node['account_holder_name']}", unsafe_allow_html=True)
+        st.markdown(f"**<span style='color: green;'>Account Type</span>**: {node['account_type']}", unsafe_allow_html=True)
+        st.markdown(f"**<span style='color: green;'>Branch Code</span>**: {node['branch_code']}", unsafe_allow_html=True)
         
         st.subheader("Network Metrics")
         st.markdown(f"**<span style='color: green;'>Incoming Transactions</span>**: {detection['features']['in_degree']}", unsafe_allow_html=True)
@@ -182,10 +182,10 @@ if account_id and account_id in G:
         col_a, col_b = st.columns(2)
         with col_a:
             st.write("**ML Model Confidence:**")
-            st.write(f"<span style='color: green;'>Mule Probability</span>: {detection['ml_prob']:.2%}", unsafe_allow_html=True)
+            st.markdown(f"<span style='color: green;'>Mule Probability</span>: {detection['ml_prob']:.2%}", unsafe_allow_html=True)
         with col_b:
             st.write("**Rule-Based Score:**")
-            st.write(f"<span style='color: green;'>Risk Level</span>: {detection['risk_score']}/8", unsafe_allow_html=True)
+            st.markdown(f"<span style='color: green;'>Risk Level</span>: {detection['risk_score']}/8", unsafe_allow_html=True)
         
         if detection['reasons']:
             st.subheader("Risk Indicators")
