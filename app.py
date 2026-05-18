@@ -271,4 +271,4 @@ with col2:
         st.caption("🔍 Legend: Gold = Selected Account | Red = Mule Account | Blue = Legitimate Account")
 
 st.markdown("---")
-st.markdown("**System Architecture:** This hybrid detection system combines Machine Learning (Gradient Boosting) with rule-based pattern analysis. It analyzes transaction networks to identify mule accounts used in money laundering schemes by examining transaction frequency, amounts, and network topology.")
+#st.markdown("**System Architecture:** This hybrid detection system combines Machine Learning (Gradient Boosting) with rule-based pattern analysis. It analyzes transaction networks to identify mule accounts used in money laundering schemes by examining transaction frequency, amounts, and network topology.")
